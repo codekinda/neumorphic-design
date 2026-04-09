@@ -1,0 +1,269 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+body {
+  background: #e0e5ec;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.dark-mode {
+  background: #1a1a1a;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.toggle-label {
+  width: 60px;
+  height: 30px;
+  background: #e0e5ec;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 3px 3px 6px #b8b9be, -3px -3px 6px #ffffff;
+}
+
+body.dark-mode .toggle-label {
+  background: #2d2d2d;
+  box-shadow: 3px 3px 6px #0f0f0f, -3px -3px 6px #3d3d3d;
+}
+
+.toggle-label i {
+  color: #666;
+  font-size: 14px;
+  z-index: 2;
+}
+
+body.dark-mode .toggle-label i {
+  color: #aaa;
+}
+
+.toggle-ball {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(145deg, #ffffff, #d1d9e6);
+  border-radius: 50%;
+  left: 5px;
+  transition: transform 0.3s;
+  box-shadow: 1px 1px 2px #b8b9be;
+}
+
+body.dark-mode .toggle-ball {
+  background: linear-gradient(145deg, #3d3d3d, #1a1a1a);
+  box-shadow: 1px 1px 2px #0f0f0f;
+}
+
+#toggle:checked + .toggle-label .toggle-ball {
+  transform: translateX(28px);
+}
+
+#toggle {
+  display: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.form-container {
+  background: #e0e5ec;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 8px 8px 16px #b8b9be, -8px -8px 16px #ffffff;
+}
+
+body.dark-mode .form-container {
+  background: #2d2d2d;
+  box-shadow: 8px 8px 16px #0f0f0f, -8px -8px 16px #3d3d3d;
+}
+
+.form-toggle {
+  display: flex;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  background: #e0e5ec;
+  box-shadow: inset 3px 3px 6px #b8b9be, inset -3px -3px 6px #ffffff;
+  padding: 5px;
+}
+
+body.dark-mode .form-toggle {
+  background: #2d2d2d;
+  box-shadow: inset 3px 3px 6px #0f0f0f, inset -3px -3px 6px #3d3d3d;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  border-radius: 10px;
+}
+
+body.dark-mode .toggle-btn {
+  color: #aaa;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(145deg, #ffffff, #d1d9e6);
+  box-shadow: 3px 3px 6px #b8b9be;
+  color: #333;
+}
+
+body.dark-mode .toggle-btn.active {
+  background: linear-gradient(145deg, #3d3d3d, #1a1a1a);
+  box-shadow: 3px 3px 6px #0f0f0f;
+  color: #fff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form.hidden {
+  display: none;
+}
+
+.form h2 {
+  text-align: center;
+  color: #333;
+}
+
+body.dark-mode .form h2 {
+  color: #fff;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 10px 5px;
+  border: none;
+  background: #e0e5ec;
+  border-radius: 10px;
+  box-shadow: inset 3px 3px 6px #b8b9be, inset -3px -3px 6px #ffffff;
+  color: #333;
+  font-size: 16px;
+}
+
+body.dark-mode .input-group input {
+  background: #2d2d2d;
+  box-shadow: inset 3px 3px 6px #0f0f0f, inset -3px -3px 6px #3d3d3d;
+  color: #fff;
+}
+
+.input-group label {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  color: #666;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+body.dark-mode .input-group label {
+  color: #aaa;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: 2px;
+  left: 10px;
+  font-size: 12px;
+  color: #4b70e2;
+}
+
+body.dark-mode .input-group input:focus + label,
+body.dark-mode .input-group input:valid + label {
+  color: #6d8eff;
+}
+
+.highlight {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #4b70e2;
+  transition: 0.4s;
+}
+
+body.dark-mode .highlight {
+  background: #6d8eff;
+}
+
+.input-group input:focus ~ .highlight {
+  width: 100%;
+}
+
+.neumorphic-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffffff, #d1d9e6);
+  box-shadow: 3px 3px 6px #b8b9be, -3px -3px 6px #ffffff;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+body.dark-mode .neumorphic-btn {
+  background: linear-gradient(145deg, #3d3d3d, #1a1a1a);
+  box-shadow: 3px 3px 6px #0f0f0f, -3px -3px 6px #3d3d3d;
+  color: #fff;
+}
+
+.neumorphic-btn:active {
+  box-shadow: inset 3px 3px 6px #b8b9be, inset -3px -3px 6px #ffffff;
+}
+
+body.dark-mode .neumorphic-btn:active {
+  box-shadow: inset 3px 3px 6px #0f0f0f, inset -3px -3px 6px #3d3d3d;
+}
+
+.form-footer {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+body.dark-mode .form-footer {
+  color: #aaa;
+}
+
+.form-footer a {
+  color: #4b70e2;
+  text-decoration: none;
+}
+
+body.dark-mode .form-footer a {
+  color: #6d8eff;
+}
